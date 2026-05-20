@@ -1,19 +1,99 @@
-import { Button } from "@repo/ui/button";
+import Link from "next/link";
+import { Logo, fonts, tokens } from "./_components/ui";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-start justify-center gap-6 p-8">
-      <h1 className="text-4xl font-semibold tracking-tight">Tutor</h1>
-      <p className="text-slate-600">
-        A production-ready Turborepo monorepo with Next.js 15, React 19, Tailwind v4,
-        a shared <code className="rounded bg-slate-100 px-1.5 py-0.5">@repo/ui</code> library,
-        and Vitest.
-      </p>
-      <div className="flex gap-3">
-        <Button>Primary</Button>
-        <Button variant="secondary">Secondary</Button>
-        <Button variant="ghost">Ghost</Button>
-      </div>
-    </main>
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        background: tokens.bg,
+      }}
+    >
+      <header style={{ padding: "28px 32px" }}>
+        <Logo />
+      </header>
+      <main
+        style={{
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "0 24px 64px",
+          textAlign: "center",
+        }}
+      >
+        <h1
+          style={{
+            fontFamily: fonts.serif,
+            fontSize: 64,
+            lineHeight: 1.05,
+            letterSpacing: -1.2,
+            color: tokens.text,
+            margin: 0,
+            marginBottom: 16,
+            maxWidth: 720,
+          }}
+        >
+          Learn, one session at a time.
+        </h1>
+        <p
+          style={{
+            fontFamily: fonts.sans,
+            fontSize: 17,
+            color: tokens.textMuted,
+            margin: 0,
+            marginBottom: 36,
+            maxWidth: 520,
+            lineHeight: 1.55,
+          }}
+        >
+          A calmer place to study with a tutor who actually listens.
+        </p>
+        <div style={{ display: "flex", gap: 12 }}>
+          <Link
+            href="/signup"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              height: 44,
+              padding: "0 22px",
+              borderRadius: 10,
+              background: tokens.accent,
+              color: tokens.bg,
+              fontFamily: fonts.sans,
+              fontSize: 14,
+              fontWeight: 600,
+              textDecoration: "none",
+            }}
+          >
+            Get started
+          </Link>
+          <Link
+            href="/signin"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              height: 44,
+              padding: "0 22px",
+              borderRadius: 10,
+              background: "transparent",
+              color: tokens.text,
+              border: `1px solid ${tokens.border}`,
+              fontFamily: fonts.sans,
+              fontSize: 14,
+              fontWeight: 500,
+              textDecoration: "none",
+            }}
+          >
+            Sign in
+          </Link>
+        </div>
+      </main>
+    </div>
   );
 }
