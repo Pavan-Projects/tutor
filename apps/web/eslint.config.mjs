@@ -1,0 +1,8 @@
+import { config } from "@repo/eslint-config/next";
+
+export default [
+  ...config,
+  {
+    ignores: ["next-env.d.ts", ".next/**"],
+  },
+];
